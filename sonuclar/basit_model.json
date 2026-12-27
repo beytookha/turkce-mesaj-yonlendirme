@@ -1,0 +1,59 @@
+{
+  "adaylar": [
+    {
+      "ozellik": "kelime",
+      "c": 1.0,
+      "f1_77": 0.8769
+    },
+    {
+      "ozellik": "harf",
+      "c": 1.0,
+      "f1_77": 0.909
+    },
+    {
+      "ozellik": "kelime+harf",
+      "c": 0.3,
+      "f1_77": 0.9082
+    },
+    {
+      "ozellik": "kelime+harf",
+      "c": 1.0,
+      "f1_77": 0.9092
+    },
+    {
+      "ozellik": "kelime+harf",
+      "c": 3.0,
+      "f1_77": 0.9065
+    }
+  ],
+  "secilen": {
+    "ozellik": "kelime+harf",
+    "c": 1.0,
+    "f1_77": 0.9092
+  },
+  "dogrulama": {
+    "soru_bazinda_f1_77": 0.9092,
+    "satir_bazinda_f1_77": 0.9285,
+    "birim_f1_niyetten": 0.9624,
+    "birim_f1_dogrudan": 0.9649
+  },
+  "test": {
+    "f1_77": 0.9242,
+    "dogruluk_77": 0.9244,
+    "f1_birim": 0.9683,
+    "f1_77_duz": 0.9186,
+    "f1_77_yazim_hatali": 0.9296,
+    "birim_bazinda_f1": {
+      "Bakiye yükleme": 0.9796,
+      "Döviz": 0.961,
+      "Güvenlik, kayıp ve çalıntı": 0.9781,
+      "Havale ve transfer": 0.969,
+      "Hesap ve kimlik": 0.9813,
+      "Kart başvuru ve yönetimi": 0.972,
+      "Kart ödemeleri ve iade": 0.9581,
+      "Nakit ve ATM": 0.981,
+      "Sanal ve mobil kart": 0.9835,
+      "Uygulama ve giriş sorunları": 0.9193
+    }
+  }
+}

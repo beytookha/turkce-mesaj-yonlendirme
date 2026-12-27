@@ -8,7 +8,20 @@ Müşteriden gelen Türkçe bir mesaj hangi birime gitmeli ve çeviri veriyle e�
 
 ## Durum
 
-Proje yapım aşamasında. Şu an hazır olan: veri indirme, birim eşlemesi ([data/birimler.md](data/birimler.md)) ve veri kontrolü. Sonuçlar ölçüldükçe buraya eklenecek.
+Proje yapım aşamasında. Şu an hazır olan: veri indirme, birim eşlemesi ([data/birimler.md](data/birimler.md)) veri kontrolü ve basit model.
+
+## Sonuçlar
+
+Basit model (TF-IDF + doğrusal SVM), makro F1:
+
+| Ölçüm | 77 niyet | 10 birim |
+|---|---|---|
+| Doğrulama (soru bazında, 5 parça) | 0,909 | 0,962 |
+| Test | 0,924 | 0,968 |
+
+Aynı model satır bazında bölünen doğrulamada 77 niyette 0,929 alıyor. Bu yükseklik, bir sorunun iki hâlinin farklı parçalara düşmesinden geliyor; o yüzden kullanılmadı.
+
+Bu sonuçlar **makine çevirisi** veri üzerindedir. Gerçek müşteri mesajlarındaki başarım henüz ölçülmedi. Tüm sayılar: [sonuclar/basit_model.json](sonuclar/basit_model.json).
 
 ## Çalıştırma
 
@@ -20,6 +33,7 @@ source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 python src/indir.py              # ham veriyi data/raw/ altına indirir
 python src/kontrol.py            # tekrar, çelişki ve sızıntı kontrolü
+python src/egit.py               # basit modeli eğitir ve ölçer (yaklaşık 3 dakika)
 pytest
 ```
 
