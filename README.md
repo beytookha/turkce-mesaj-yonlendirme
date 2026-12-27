@@ -8,7 +8,7 @@ Müşteriden gelen Türkçe bir mesaj hangi birime gitmeli ve çeviri veriyle e�
 
 ## Durum
 
-Proje yapım aşamasında. Şu an hazır olan: veri indirme, birim eşlemesi ([data/birimler.md](data/birimler.md)) veri kontrolü ve basit model.
+Proje yapım aşamasında. Şu an hazır olan: veri indirme, birim eşlemesi ([data/birimler.md](data/birimler.md)), veri kontrolü ve basit model.
 
 ## Sonuçlar
 
