@@ -8,7 +8,7 @@ Müşteriden gelen Türkçe bir mesaj hangi birime gitmeli ve çeviri veriyle e�
 
 ## Durum
 
-Proje yapım aşamasında. Şu an hazır olan: veri indirme. Sonuçlar ölçüldükçe buraya eklenecek.
+Proje yapım aşamasında. Şu an hazır olan: veri indirme, birim eşlemesi ([data/birimler.md](data/birimler.md)) ve veri kontrolü. Sonuçlar ölçüldükçe buraya eklenecek.
 
 ## Çalıştırma
 
@@ -19,6 +19,7 @@ python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 python src/indir.py              # ham veriyi data/raw/ altına indirir
+python src/kontrol.py            # tekrar, çelişki ve sızıntı kontrolü
 pytest
 ```
 
