@@ -77,6 +77,21 @@ Tablodaki satırlar [data/etiket/uyum/](data/etiket/uyum/) dosyalarından yenide
 python src/uyum.py data/etiket/uyum/parca2_birinci.csv data/etiket/uyum/parca2_yapay_zeka.csv
 ```
 
+## Çeviriden gerçeğe
+
+10 birimlik basit model, 100 insan etiketli gerçek yorumda:
+
+| Eğitim verisi | Doğruluk | %95 aralık | Makro F1 |
+|---|---|---|---|
+| (kıyas) her mesaja "Uygulama ve giriş" | %48 | 39 - 58 | 0,07 |
+| Yalnızca çeviri veri (18.856) | %21 | 13 - 29 | 0,18 |
+| Yalnızca gerçek yorum (600) | %59 | 49 - 69 | 0,24 |
+| Çeviri + gerçek (gerçek yorum 10 kat ağırlıklı) | %61 | 51 - 71 | 0,37 |
+
+Çeviri veride 0,97 makro F1 alan yaklaşım gerçek yorumlarda her mesaja en sık birimi demekten kötü sonuç veriyor. Nedenleri: yorumların büyük kısmı uygulama sorunu (çeviri veride yalnızca "şifremi unuttum" var) ve "belirsiz" sınıfı hiç yok. 600 gerçek yorumun etiketi yapay zekâya aittir. Ağırlık bu 600 yorumda doğrulamayla seçildi; teste bakılmadı. Nadir birimlerde örnek çok az olduğu için makro F1 oynaktır. Tüm sayılar: [sonuclar/gercek_basit.json](sonuclar/gercek_basit.json). Çalıştırma: `python src/gercek.py`.
+
+BERTurk karşılığı [notebooks/berturk_gercek_colab.ipynb](notebooks/berturk_gercek_colab.ipynb) ile ölçülür; sonuçlar henüz eklenmedi.
+
 ## Veri
 
 Kaynaklar, lisanslar ve sınırlar: [data/README.md](data/README.md).

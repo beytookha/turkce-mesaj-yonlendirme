@@ -1,0 +1,102 @@
+{
+  "secilen_agirlik": 10,
+  "agirlik_dogrulama_dogrulugu": {
+    "1": 0.6983,
+    "5": 0.7067,
+    "10": 0.71
+  },
+  "egitim_birim_sayilari": {
+    "Uygulama ve giriş sorunları": 348,
+    "Belirsiz veya kapsam dışı": 101,
+    "Hesap ve kimlik": 52,
+    "Havale ve transfer": 32,
+    "Kart ödemeleri ve iade": 25,
+    "Nakit ve ATM": 14,
+    "Kart başvuru ve yönetimi": 14,
+    "Sanal ve mobil kart": 5,
+    "Döviz": 5,
+    "Güvenlik, kayıp ve çalıntı": 4
+  },
+  "modeller": {
+    "hep_en_sik_birim": {
+      "insan_100": {
+        "yorum": 100,
+        "dogruluk": 0.48,
+        "makro_f1": 0.0721,
+        "agirlikli_f1": 0.3114,
+        "dogruluk_belirsiz_haric": 0.5783,
+        "dogruluk_95": [
+          0.39,
+          0.58
+        ]
+      },
+      "yapay_zeka_200": {
+        "yorum": 200,
+        "dogruluk": 0.585,
+        "makro_f1": 0.0738,
+        "agirlikli_f1": 0.4318,
+        "dogruluk_belirsiz_haric": 0.7312
+      }
+    },
+    "yalniz_ceviri": {
+      "insan_100": {
+        "yorum": 100,
+        "dogruluk": 0.21,
+        "makro_f1": 0.1779,
+        "agirlikli_f1": 0.1749,
+        "dogruluk_belirsiz_haric": 0.253,
+        "dogruluk_95": [
+          0.13,
+          0.29
+        ]
+      },
+      "yapay_zeka_200": {
+        "yorum": 200,
+        "dogruluk": 0.17,
+        "makro_f1": 0.1819,
+        "agirlikli_f1": 0.1725,
+        "dogruluk_belirsiz_haric": 0.2125
+      }
+    },
+    "yalniz_gercek_600": {
+      "insan_100": {
+        "yorum": 100,
+        "dogruluk": 0.59,
+        "makro_f1": 0.2377,
+        "agirlikli_f1": 0.5068,
+        "dogruluk_belirsiz_haric": 0.6145,
+        "dogruluk_95": [
+          0.49,
+          0.69
+        ]
+      },
+      "yapay_zeka_200": {
+        "yorum": 200,
+        "dogruluk": 0.725,
+        "makro_f1": 0.3524,
+        "agirlikli_f1": 0.6834,
+        "dogruluk_belirsiz_haric": 0.8063
+      }
+    },
+    "ceviri_ve_gercek": {
+      "insan_100": {
+        "yorum": 100,
+        "dogruluk": 0.61,
+        "makro_f1": 0.3714,
+        "agirlikli_f1": 0.5799,
+        "dogruluk_belirsiz_haric": 0.6627,
+        "dogruluk_95": [
+          0.51,
+          0.71
+        ]
+      },
+      "yapay_zeka_200": {
+        "yorum": 200,
+        "dogruluk": 0.725,
+        "makro_f1": 0.4931,
+        "agirlikli_f1": 0.7199,
+        "dogruluk_belirsiz_haric": 0.8125
+      }
+    }
+  }
+}

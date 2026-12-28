@@ -62,13 +62,13 @@ def tahmin_et(model, parcalayici, metinler: list[str], cihaz: str, yigin: int = 
     return np.array(tahminler), np.array(guvenler)
 
 
-def ince_ayar(veri: pd.DataFrame, parcalayici, epoch: int, cihaz: str, yigin: int, takvim_epoch: int, epoch_sonu=None):
+def ince_ayar(veri: pd.DataFrame, parcalayici, epoch: int, cihaz: str, yigin: int, takvim_epoch: int, epoch_sonu=None, sinif_sayisi: int = 77):
     """Ön eğitimli modeli verilen mesajlarla yeniden eğitir."""
     import torch
     from transformers import AutoModelForSequenceClassification, get_linear_schedule_with_warmup, set_seed
 
     set_seed(TOHUM)
-    model = AutoModelForSequenceClassification.from_pretrained(MODEL_ADI, revision=MODEL_SURUMU, num_labels=77).to(cihaz)
+    model = AutoModelForSequenceClassification.from_pretrained(MODEL_ADI, revision=MODEL_SURUMU, num_labels=sinif_sayisi).to(cihaz)
     metinler, etiketler = veri.text.tolist(), veri.label.tolist()
 
     def paketle(sira):
