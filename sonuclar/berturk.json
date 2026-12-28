@@ -1,0 +1,49 @@
+{
+  "model": {
+    "ad": "dbmdz/bert-base-turkish-cased",
+    "surum": "b6e1de16c983e0f2c70664591ea3f22810072608",
+    "en_uzun_token": 256,
+    "yigin": 32,
+    "secilen_epoch": 4
+  },
+  "ortam": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1",
+    "sklearn": "1.6.1",
+    "cihaz": "Tesla T4",
+    "tohum": 42,
+    "ogrenme_hizi": 3e-05
+  },
+  "kesilen_test_mesaji": 0,
+  "deneme_calistirmasi": false,
+  "dogrulama": {
+    "epoch_f1_77": [
+      0.8671,
+      0.9203,
+      0.9316,
+      0.9318
+    ],
+    "basit_model_ayni_parcada_f1_77": 0.9092
+  },
+  "basit_model_test_f1_77": 0.9242,
+  "test": {
+    "f1_77": 0.9387,
+    "dogruluk_77": 0.9387,
+    "f1_birim": 0.9789,
+    "f1_77_duz": 0.9285,
+    "f1_77_yazim_hatali": 0.9487,
+    "birim_bazinda_f1": {
+      "Bakiye yükleme": 0.9806,
+      "Döviz": 0.9751,
+      "Güvenlik, kayıp ve çalıntı": 0.9765,
+      "Havale ve transfer": 0.9795,
+      "Hesap ve kimlik": 0.9898,
+      "Kart başvuru ve yönetimi": 0.9812,
+      "Kart ödemeleri ve iade": 0.9745,
+      "Nakit ve ATM": 0.9854,
+      "Sanal ve mobil kart": 0.9949,
+      "Uygulama ve giriş sorunları": 0.9518
+    }
+  },
+  "sure_dakika": 14.3
+}
