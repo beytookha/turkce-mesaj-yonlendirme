@@ -22,3 +22,7 @@ Her yoruma **tek** etiket verilir. Soru şu: *Bu mesaj destek ekibine gelse hang
 2. Birden fazla sorun varsa ana şikayet seçilir; hangisinin ana olduğu belli değilse ilk anlatılan.
 3. Uygulama üzerinden yapılmak istenen bir işlem anlatılıyorsa işlemin birimi seçilir ("uygulamadan EFT yapamıyorum" → Havale). Sorun uygulamanın kendisindeyse **Uygulama ve giriş**.
 4. Tahmin yürütmek gerekiyorsa **Belirsiz**.
+5. Somut bir sorun anlatılıyorsa dil kaba olsa da **Belirsiz** seçilmez.
+6. Uygulama indirilemiyor, kurulamıyor ya da güncellenemiyorsa: **Uygulama ve giriş**.
+7. Yeni müşteri olurken takılınan her adım (kayıt, kimlik doğrulama, SMS onayı): **Hesap ve kimlik**.
+8. Telefon ya da saatle temassız ödeme: **Sanal ve mobil kart**.
