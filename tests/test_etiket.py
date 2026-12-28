@@ -1,7 +1,8 @@
 import pandas as pd
 import pytest
 
-from ornekle import aday_havuzu, sec
+from birimler import esleme_oku
+from ornekle import KLASOR, aday_havuzu, sec
 from uyum import uyum
 
 
@@ -38,3 +39,11 @@ def test_eksik_yorum_hata_verir():
     a = pd.DataFrame({"review_id": [1, 2], "birim": ["A", "B"]})
     with pytest.raises(ValueError, match="aynı değil"):
         uyum(a, a.head(1))
+
+
+def test_test_etiketleri_orneklemle_ve_birimlerle_tutarli():
+    etiket = pd.read_csv(KLASOR / "test_etiket.csv")
+    ornek = pd.read_csv(KLASOR / "test_ornegi.csv")
+    assert etiket.review_id.is_unique and set(etiket.review_id) == set(ornek.review_id)
+    assert set(etiket.birim) <= set(esleme_oku().values()) | {"Belirsiz veya kapsam dışı"}
+    assert etiket.etiketleyen.value_counts().to_dict() == {"yapay_zeka": 200, "insan": 100}
