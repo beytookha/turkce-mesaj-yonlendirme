@@ -67,11 +67,15 @@ Gerçek uygulama yorumlarından rastgele 300 tanesi etiketlendi ([data/etiket/te
 |---|---|---|
 | İlk 50, ilk bağımsız tur | %64 | 0,50 |
 | İkinci 50, kılavuz netleştirildikten sonra | %70 | 0,54 |
-| 100 yorumun son hâli (ilk 50'de ayrışanlar yeniden gözden geçirildi) | %73 | 0,61 |
+| 100 yorumun son hâli (ilk 50'de ayrışanlar başka bir yapay zekâ etiketi görülerek gözden geçirildi; bağımsız değil) | %73 | 0,61 |
 
 Uyum orta düzeydedir. En çok "Hesap ve kimlik" ile "Uygulama ve giriş" karışıyor. Bu yüzden gerçek veri sonuçları 100 insan etiketli yorumda ayrıca verilecek; 200 yapay zekâ etiketli yorumdaki sayılar ikincil sayılmalı. Bazı birimlerde yalnızca birkaç örnek var.
 
-Uyum tablosunu yeniden hesaplamak için `python src/uyum.py` komutunu [data/etiket/uyum/](data/etiket/uyum/) dosyalarıyla çalıştır.
+Tablodaki satırlar [data/etiket/uyum/](data/etiket/uyum/) dosyalarından yeniden hesaplanır, örneğin:
+
+```bash
+python src/uyum.py data/etiket/uyum/parca2_birinci.csv data/etiket/uyum/parca2_yapay_zeka.csv
+```
 
 ## Veri
 
