@@ -1,0 +1,85 @@
+{
+  "model": {
+    "ad": "dbmdz/bert-base-turkish-cased",
+    "surum": "b6e1de16c983e0f2c70664591ea3f22810072608",
+    "epoch": 4,
+    "gercek_agirlik": 10,
+    "birimler": [
+      "Bakiye yükleme",
+      "Döviz",
+      "Güvenlik, kayıp ve çalıntı",
+      "Havale ve transfer",
+      "Hesap ve kimlik",
+      "Kart başvuru ve yönetimi",
+      "Kart ödemeleri ve iade",
+      "Nakit ve ATM",
+      "Sanal ve mobil kart",
+      "Uygulama ve giriş sorunları",
+      "Belirsiz veya kapsam dışı"
+    ]
+  },
+  "deneme_calistirmasi": false,
+  "modeller": {
+    "yalniz_ceviri": {
+      "insan_100": {
+        "yorum": 100,
+        "dogruluk": 0.21,
+        "makro_f1": 0.3133,
+        "agirlikli_f1": 0.1693,
+        "dogruluk_belirsiz_haric": 0.253,
+        "dogruluk_95": [
+          0.13,
+          0.29
+        ]
+      },
+      "yapay_zeka_200": {
+        "yorum": 200,
+        "dogruluk": 0.205,
+        "makro_f1": 0.2244,
+        "agirlikli_f1": 0.2076,
+        "dogruluk_belirsiz_haric": 0.2562
+      }
+    },
+    "yalniz_gercek_600": {
+      "insan_100": {
+        "yorum": 100,
+        "dogruluk": 0.55,
+        "makro_f1": 0.1458,
+        "agirlikli_f1": 0.4524,
+        "dogruluk_belirsiz_haric": 0.5422,
+        "dogruluk_95": [
+          0.45,
+          0.65
+        ]
+      },
+      "yapay_zeka_200": {
+        "yorum": 200,
+        "dogruluk": 0.69,
+        "makro_f1": 0.1533,
+        "agirlikli_f1": 0.6209,
+        "dogruluk_belirsiz_haric": 0.6875
+      }
+    },
+    "ceviri_ve_gercek": {
+      "insan_100": {
+        "yorum": 100,
+        "dogruluk": 0.65,
+        "makro_f1": 0.4985,
+        "agirlikli_f1": 0.6328,
+        "dogruluk_belirsiz_haric": 0.6747,
+        "dogruluk_95": [
+          0.55,
+          0.75
+        ]
+      },
+      "yapay_zeka_200": {
+        "yorum": 200,
+        "dogruluk": 0.83,
+        "makro_f1": 0.6536,
+        "agirlikli_f1": 0.8298,
+        "dogruluk_belirsiz_haric": 0.8562
+      }
+    }
+  },
+  "sure_dakika": 18.3
+}
