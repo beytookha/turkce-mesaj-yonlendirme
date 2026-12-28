@@ -8,7 +8,7 @@ Müşteriden gelen Türkçe bir mesaj hangi birime gitmeli ve çeviri veriyle e�
 
 ## Durum
 
-Proje yapım aşamasında. Şu an hazır olan: veri indirme, birim eşlemesi ([data/birimler.md](data/birimler.md)), veri kontrolü, basit model ve BERTurk karşılaştırması.
+Proje yapım aşamasında. Şu an hazır olan: veri indirme, birim eşlemesi ([data/birimler.md](data/birimler.md)), veri kontrolü, basit model, BERTurk karşılaştırması ve etiketli gerçek yorum test seti.
 
 ## Sonuçlar
 
@@ -51,6 +51,31 @@ pytest
 [BERTurk](https://huggingface.co/dbmdz/bert-base-turkish-cased) ince ayarı ekran kartı ister. [notebooks/berturk_colab.ipynb](notebooks/berturk_colab.ipynb) defterini Google Colab'da T4 GPU ile çalıştır. Sayılar: [sonuclar/berturk.json](sonuclar/berturk.json).
 
 Epoch sayısı, eğitim verisinin soru bazında ayrılan beşte birinde seçilir; denenen en yüksek değer olan 4 seçildi (3. epoch'tan sonra artış 0,0002). GPU'da aynı tohumla bile sayılar son basamakta oynayabilir. Soru bazında bölme scikit-learn sürümüne de bağlıdır (1.6.1 ve 1.10.0 farklı parçalar üretir); Colab çalıştırması 1.6.1 ile yapıldı. Test verisi sabit olduğu için test karşılaştırması bundan etkilenmez.
+
+## Gerçek yorum test seti
+
+Gerçek uygulama yorumlarından rastgele 300 tanesi etiketlendi ([data/etiket/test_etiket.csv](data/etiket/test_etiket.csv), kılavuz: [data/etiket/kilavuz.md](data/etiket/kilavuz.md)). Havuz: 1-2 yıldızlı, en az 8 kelimelik yorumlar.
+
+| Kim etiketledi | Yorum sayısı |
+|---|---|
+| İnsan | 100 |
+| Yapay zekâ (Claude), aynı kılavuzla | 200 |
+
+İnsan ile yapay zekâ etiketleri arasındaki uyum, 100 yorumluk insan kümesinde ölçüldü:
+
+| Küme | Aynı etiket | Cohen kappa |
+|---|---|---|
+| İlk 50, ilk bağımsız tur | %64 | 0,50 |
+| İkinci 50, kılavuz netleştirildikten sonra | %70 | 0,54 |
+| 100 yorumun son hâli (ilk 50'de ayrışanlar başka bir yapay zekâ etiketi görülerek gözden geçirildi; bağımsız değil) | %73 | 0,61 |
+
+Uyum orta düzeydedir. En çok "Hesap ve kimlik" ile "Uygulama ve giriş" karışıyor. Bu yüzden gerçek veri sonuçları 100 insan etiketli yorumda ayrıca verilecek; 200 yapay zekâ etiketli yorumdaki sayılar ikincil sayılmalı. Bazı birimlerde yalnızca birkaç örnek var.
+
+Tablodaki satırlar [data/etiket/uyum/](data/etiket/uyum/) dosyalarından yeniden hesaplanır, örneğin:
+
+```bash
+python src/uyum.py data/etiket/uyum/parca2_birinci.csv data/etiket/uyum/parca2_yapay_zeka.csv
+```
 
 ## Veri
 
