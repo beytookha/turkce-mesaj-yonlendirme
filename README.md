@@ -37,6 +37,12 @@ python src/egit.py               # basit modeli eğitir ve ölçer (yaklaşık 3
 pytest
 ```
 
+## BERTurk
+
+[BERTurk](https://huggingface.co/dbmdz/bert-base-turkish-cased) ince ayarı ekran kartı ister. [notebooks/berturk_colab.ipynb](notebooks/berturk_colab.ipynb) defterini Google Colab'da T4 GPU ile çalıştır. Sonuçlar henüz eklenmedi.
+
+Epoch sayısı, eğitim verisinin soru bazında ayrılan beşte birinde seçilir. GPU'da aynı tohumla bile sayılar son basamakta oynayabilir.
+
 ## Veri
 
 Kaynaklar, lisanslar ve sınırlar: [data/README.md](data/README.md).
