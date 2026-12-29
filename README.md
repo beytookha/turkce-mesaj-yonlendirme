@@ -8,7 +8,7 @@ Müşteriden gelen Türkçe bir mesaj hangi birime gitmeli ve çeviri veriyle e�
 
 ## Durum
 
-Proje yapım aşamasında. Şu an hazır olan: veri indirme, birim eşlemesi ([data/birimler.md](data/birimler.md)), veri kontrolü, basit model, BERTurk karşılaştırması ve etiketli gerçek yorum test seti.
+Proje yapım aşamasında. Şu an hazır olan: veri indirme, birim eşlemesi ([data/birimler.md](data/birimler.md)), veri kontrolü, basit model, BERTurk karşılaştırması ve gerçek yorum testi.
 
 ## Sonuçlar
 
@@ -30,7 +30,7 @@ Basit modelin doğrulama ayrıntısı:
 
 Aynı model satır bazında bölünen doğrulamada 77 niyette 0,929 alıyor. Bu yükseklik, bir sorunun iki hâlinin farklı parçalara düşmesinden geliyor; o yüzden kullanılmadı.
 
-Bu sonuçlar **makine çevirisi** veri üzerindedir. Gerçek müşteri mesajlarındaki başarı henüz ölçülmedi. Tüm sayılar: [sonuclar/basit_model.json](sonuclar/basit_model.json).
+Bu sonuçlar **makine çevirisi** veri üzerindedir. Gerçek yorumlardaki sonuçlar aşağıda. Tüm sayılar: [sonuclar/basit_model.json](sonuclar/basit_model.json).
 
 ## Çalıştırma
 
@@ -76,6 +76,35 @@ Tablodaki satırlar [data/etiket/uyum/](data/etiket/uyum/) dosyalarından yenide
 ```bash
 python src/uyum.py data/etiket/uyum/parca2_birinci.csv data/etiket/uyum/parca2_yapay_zeka.csv
 ```
+
+## Çeviriden gerçeğe
+
+10 birimlik basit model, 100 insan etiketli gerçek yorumda:
+
+| Eğitim verisi | Doğruluk | %95 aralık | Makro F1 |
+|---|---|---|---|
+| (kıyas) her mesaja "Uygulama ve giriş" | %48 | 39 - 58 | 0,07 |
+| Yalnızca çeviri veri (18.856) | %21 | 13 - 29 | 0,18 |
+| Yalnızca gerçek yorum (600) | %59 | 49 - 69 | 0,24 |
+| Çeviri + gerçek (gerçek yorum 10 kat ağırlıklı) | %61 | 51 - 71 | 0,37 |
+
+Çeviri veride 0,97 makro F1 alan yaklaşım gerçek yorumlarda her mesaja en sık birimi demekten kötü sonuç veriyor. Nedenleri: yorumların büyük kısmı uygulama sorunu (çeviri veride yalnızca "şifremi unuttum" var) ve "belirsiz" sınıfı hiç yok. 600 gerçek yorumun etiketi yapay zekâya aittir. Ağırlık bu 600 yorumda doğrulamayla seçildi; teste bakılmadı. Nadir birimlerde örnek çok az olduğu için makro F1 oynaktır. Tüm sayılar: [sonuclar/gercek_basit.json](sonuclar/gercek_basit.json). Çalıştırma: `python src/gercek.py`.
+
+### BERTurk ile aynı test
+
+Doğruluk / makro F1:
+
+| Eğitim verisi | Basit, 100 insan | BERTurk, 100 insan | Basit, 200 yapay zekâ | BERTurk, 200 yapay zekâ |
+|---|---|---|---|---|
+| Yalnızca çeviri | %21 / 0,18 | %21 / 0,31 | %17 / 0,18 | %21 / 0,22 |
+| Yalnızca gerçek (600) | %59 / 0,24 | %55 / 0,15 | %73 / 0,35 | %69 / 0,15 |
+| Çeviri + gerçek | %61 / 0,37 | %65 / 0,50 | %73 / 0,49 | %83 / 0,65 |
+
+- İnsan etiketli 100 yorumda BERTurk'ün üstünlüğü 4 puan; yeniden örneklemeyle %95 aralık -5 ile +13 arasında, yani **bu veriyle kanıtlanmış değil**.
+- 200 yorumdaki fark daha büyük görünüyor, ama bu etiketler eğitimdeki 600 etiketle aynı yapay zekâdan geliyor. Model o etiketleyicinin alışkanlıklarını öğrenmiş olabilir; bu sütun iyimser okunmalı.
+- BERTurk için gerçek yorum ağırlığı (10) basit modelde seçilen değerden alındı, ayrıca aranmadı. Tek tohum.
+
+Sayılar: [sonuclar/gercek_berturk.json](sonuclar/gercek_berturk.json).
 
 ## Veri
 
