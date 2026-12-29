@@ -1,14 +1,35 @@
 # Türkçe banka mesajı yönlendirme
 
-> **English summary:** Routing Turkish banking customer messages to the right team. The project compares a TF-IDF baseline with BERTurk and measures how well a model trained on machine-translated data holds up on real app-store reviews. Work in progress.
+> **English summary:** Routing Turkish banking customer messages to the right team. The project compares a TF-IDF baseline with BERTurk and measures how well a model trained on machine-translated data holds up on real app-store reviews. Macro F1 is 0.97 on translated test data but accuracy falls to 21% on 100 human-labelled reviews; adding 600 real (AI-labelled) reviews raises it to 61% (TF-IDF) and 65% (BERTurk).
 
 ## Soru
 
 Müşteriden gelen Türkçe bir mesaj hangi birime gitmeli ve çeviri veriyle eğitilen bir model, gerçek müşteri mesajında ne kadar ayakta kalır?
 
-## Durum
+## Kısa cevap
 
-Proje yapım aşamasında. Şu an hazır olan: veri indirme, birim eşlemesi ([data/birimler.md](data/birimler.md)), veri kontrolü, basit model, BERTurk karşılaştırması, gerçek yorum testi, insana bırakma eşiği ve demo.
+- Çeviri test verisinde basit model 10 birimde **0,97 makro F1** alıyor.
+- Aynı model insan etiketli 100 gerçek yorumda yalnızca **%21** doğru. Her mesaja en sık birimi demek %48 veriyor.
+- 600 gerçek yorum (yapay zekâ etiketli) ekleyince doğruluk **%61**'e, BERTurk ile **%65**'e çıkıyor. İki model arasındaki fark bu örneklemle kanıtlanmış değil.
+- Emin olunmayanları insana bırakınca mesajların %57'si otomatik gidiyor ve bunların **%75**'i doğru. Hedef %85 idi, tutmadı.
+
+## Sınırlar
+
+- İnsan etiketli test yalnızca 100 yorum ve tek kişinin etiketi; aralıklar geniş, bazı birimlerde 1-3 örnek var.
+- Eğitimdeki 600 gerçek yorumun etiketi yapay zekâya ait.
+- Gerçek yorumlar destek mesajı değil: 1-2 yıldızlı, en az 8 kelimelik mağaza yorumları.
+- Sistem yalnızca yönlendirir; cevap yazmaz, gerçek bir banka sistemine bağlı değildir.
+
+## Proje yapısı
+
+| Klasör | İçerik |
+|---|---|
+| `src/` | indirme, kontrol, eğitim, ölçüm, eşik |
+| `app/` | demo |
+| `data/` | birim eşlemesi, etiketleme kılavuzu ve etiketler (yorum metni yok) |
+| `sonuclar/` | README'deki sayıların çıktığı dosyalar |
+| `notebooks/` | BERTurk için Colab defterleri |
+| `tests/` | testler |
 
 ## Sonuçlar
 
@@ -43,6 +64,8 @@ pip install -r requirements.txt
 python src/indir.py              # ham veriyi data/raw/ altına indirir
 python src/kontrol.py            # tekrar, çelişki ve sızıntı kontrolü
 python src/egit.py               # basit modeli eğitir ve ölçer (yaklaşık 3 dakika)
+python src/gercek.py             # gerçek yorum testi
+python src/esik.py               # insana bırakma eşiği ve hata analizi
 pytest
 ```
 
