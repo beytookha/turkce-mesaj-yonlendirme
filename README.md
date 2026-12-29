@@ -168,3 +168,7 @@ Model açılışta eğitilir ve tarayıcıda `http://127.0.0.1:7860` adresinde a
 ## Veri
 
 Kaynaklar, lisanslar ve sınırlar: [data/README.md](data/README.md).
+
+## Lisans
+
+Kod [MIT](LICENSE) lisanslıdır. Veri kaynakları kendi lisanslarına tabidir: [data/README.md](data/README.md).
