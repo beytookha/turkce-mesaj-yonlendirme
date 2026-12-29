@@ -8,7 +8,7 @@ Müşteriden gelen Türkçe bir mesaj hangi birime gitmeli ve çeviri veriyle e�
 
 ## Durum
 
-Proje yapım aşamasında. Şu an hazır olan: veri indirme, birim eşlemesi ([data/birimler.md](data/birimler.md)), veri kontrolü, basit model, BERTurk karşılaştırması, gerçek yorum testi ve insana bırakma eşiği.
+Proje yapım aşamasında. Şu an hazır olan: veri indirme, birim eşlemesi ([data/birimler.md](data/birimler.md)), veri kontrolü, basit model, BERTurk karşılaştırması, gerçek yorum testi, insana bırakma eşiği ve demo.
 
 ## Sonuçlar
 
@@ -129,6 +129,18 @@ Basit modelde güven ölçüsü, en yüksek iki sınıf skorunun farkıdır. Far
 - Mesaj uzunluğu belirgin fark yaratmıyor (6-15 kelime %62, 16+ %60).
 
 Bu test kümesi artık incelendi: bu bulgulara göre yapılacak bir iyileştirme yeni bir test kümesiyle ölçülmeli. Sayılar: [sonuclar/esik.json](sonuclar/esik.json). Çalıştırma: `python src/esik.py`.
+
+## Demo
+
+Mesajı yazın; birimi ya da "insana bırak" kararını ve skorları görün. Model ve eşik yukarıda ölçülenle aynıdır.
+
+```
+python src/indir.py
+pip install -r requirements-demo.txt
+python app/demo.py
+```
+
+Model açılışta eğitilir ve tarayıcıda `http://127.0.0.1:7860` adresinde açılır. Yazılan mesajlar diske kaydedilmez.
 
 ## Veri
 
