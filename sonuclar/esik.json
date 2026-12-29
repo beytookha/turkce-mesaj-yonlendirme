@@ -1,0 +1,224 @@
+{
+  "ana_hedef": 0.85,
+  "hedefler": {
+    "0.80": {
+      "esik": 0.2516,
+      "dogrulama_600": {
+        "yorum": 600,
+        "otomatik": 418,
+        "otomatik_orani": 0.6967,
+        "otomatik_dogru": 335,
+        "otomatik_dogruluk": 0.8014,
+        "otomatik_dogruluk_95": [
+          0.7605,
+          0.8369
+        ]
+      },
+      "insan_100": {
+        "yorum": 100,
+        "otomatik": 63,
+        "otomatik_orani": 0.63,
+        "otomatik_dogru": 45,
+        "otomatik_dogruluk": 0.7143,
+        "otomatik_dogruluk_95": [
+          0.593,
+          0.811
+        ]
+      },
+      "yapay_zeka_200": {
+        "yorum": 200,
+        "otomatik": 143,
+        "otomatik_orani": 0.715,
+        "otomatik_dogru": 121,
+        "otomatik_dogruluk": 0.8462,
+        "otomatik_dogruluk_95": [
+          0.778,
+          0.8962
+        ]
+      }
+    },
+    "0.85": {
+      "esik": 0.3929,
+      "dogrulama_600": {
+        "yorum": 600,
+        "otomatik": 362,
+        "otomatik_orani": 0.6033,
+        "otomatik_dogru": 308,
+        "otomatik_dogruluk": 0.8508,
+        "otomatik_dogruluk_95": [
+          0.8105,
+          0.8838
+        ]
+      },
+      "insan_100": {
+        "yorum": 100,
+        "otomatik": 57,
+        "otomatik_orani": 0.57,
+        "otomatik_dogru": 43,
+        "otomatik_dogruluk": 0.7544,
+        "otomatik_dogruluk_95": [
+          0.629,
+          0.8477
+        ]
+      },
+      "yapay_zeka_200": {
+        "yorum": 200,
+        "otomatik": 126,
+        "otomatik_orani": 0.63,
+        "otomatik_dogru": 111,
+        "otomatik_dogruluk": 0.881,
+        "otomatik_dogruluk_95": [
+          0.8128,
+          0.9265
+        ]
+      }
+    },
+    "0.90": {
+      "esik": 0.6716,
+      "dogrulama_600": {
+        "yorum": 600,
+        "otomatik": 282,
+        "otomatik_orani": 0.47,
+        "otomatik_dogru": 254,
+        "otomatik_dogruluk": 0.9007,
+        "otomatik_dogruluk_95": [
+          0.8602,
+          0.9304
+        ]
+      },
+      "insan_100": {
+        "yorum": 100,
+        "otomatik": 44,
+        "otomatik_orani": 0.44,
+        "otomatik_dogru": 34,
+        "otomatik_dogruluk": 0.7727,
+        "otomatik_dogruluk_95": [
+          0.6301,
+          0.8716
+        ]
+      },
+      "yapay_zeka_200": {
+        "yorum": 200,
+        "otomatik": 100,
+        "otomatik_orani": 0.5,
+        "otomatik_dogru": 92,
+        "otomatik_dogruluk": 0.92,
+        "otomatik_dogruluk_95": [
+          0.85,
+          0.9589
+        ]
+      }
+    }
+  },
+  "insan_100_birim": {
+    "Uygulama ve giriş sorunları": {
+      "yorum": 48,
+      "model_dogru": 43,
+      "otomatik_yanlis_gelen": 10
+    },
+    "Belirsiz veya kapsam dışı": {
+      "yorum": 17,
+      "model_dogru": 6,
+      "otomatik_yanlis_gelen": 0
+    },
+    "Hesap ve kimlik": {
+      "yorum": 14,
+      "model_dogru": 4,
+      "otomatik_yanlis_gelen": 1
+    },
+    "Kart ödemeleri ve iade": {
+      "yorum": 7,
+      "model_dogru": 2,
+      "otomatik_yanlis_gelen": 1
+    },
+    "Havale ve transfer": {
+      "yorum": 6,
+      "model_dogru": 4,
+      "otomatik_yanlis_gelen": 1
+    },
+    "Döviz": {
+      "yorum": 3,
+      "model_dogru": 1,
+      "otomatik_yanlis_gelen": 0
+    },
+    "Sanal ve mobil kart": {
+      "yorum": 2,
+      "model_dogru": 0,
+      "otomatik_yanlis_gelen": 0
+    },
+    "Nakit ve ATM": {
+      "yorum": 2,
+      "model_dogru": 0,
+      "otomatik_yanlis_gelen": 0
+    },
+    "Güvenlik, kayıp ve çalıntı": {
+      "yorum": 1,
+      "model_dogru": 1,
+      "otomatik_yanlis_gelen": 0
+    }
+  },
+  "insan_100_karisan_basit": [
+    {
+      "gercek": "Hesap ve kimlik",
+      "tahmin": "Uygulama ve giriş sorunları",
+      "adet": 9
+    },
+    {
+      "gercek": "Belirsiz veya kapsam dışı",
+      "tahmin": "Uygulama ve giriş sorunları",
+      "adet": 8
+    },
+    {
+      "gercek": "Döviz",
+      "tahmin": "Belirsiz veya kapsam dışı",
+      "adet": 2
+    },
+    {
+      "gercek": "Belirsiz veya kapsam dışı",
+      "tahmin": "Hesap ve kimlik",
+      "adet": 2
+    },
+    {
+      "gercek": "Uygulama ve giriş sorunları",
+      "tahmin": "Havale ve transfer",
+      "adet": 2
+    }
+  ],
+  "insan_100_karisan_berturk": [
+    {
+      "gercek": "Hesap ve kimlik",
+      "tahmin": "Uygulama ve giriş sorunları",
+      "adet": 7
+    },
+    {
+      "gercek": "Belirsiz veya kapsam dışı",
+      "tahmin": "Uygulama ve giriş sorunları",
+      "adet": 6
+    },
+    {
+      "gercek": "Uygulama ve giriş sorunları",
+      "tahmin": "Belirsiz veya kapsam dışı",
+      "adet": 4
+    },
+    {
+      "gercek": "Sanal ve mobil kart",
+      "tahmin": "Uygulama ve giriş sorunları",
+      "adet": 2
+    },
+    {
+      "gercek": "Döviz",
+      "tahmin": "Belirsiz veya kapsam dışı",
+      "adet": 2
+    }
+  ],
+  "insan_100_uzunluk_basit": {
+    "6-15": {
+      "yorum": 42,
+      "dogru": 26
+    },
+    "16+": {
+      "yorum": 58,
+      "dogru": 35
+    }
+  }
+}

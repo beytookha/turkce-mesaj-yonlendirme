@@ -106,6 +106,30 @@ Doğruluk / makro F1:
 
 Sayılar: [sonuclar/gercek_berturk.json](sonuclar/gercek_berturk.json).
 
+## Emin değilse insana bırak
+
+Basit modelde güven ölçüsü, en yüksek iki sınıf skorunun farkıdır. Fark eşiğin altındaysa ya da model "belirsiz" derse mesaj insana gider. Eşik yalnızca 600 eğitim yorumunda, hedef doğruluk %85 olacak şekilde seçildi.
+
+| Nerede ölçüldü | Otomatik yönlendirilen | Bunların doğruluğu |
+|---|---|---|
+| 600 eğitim yorumu (doğrulama) | %60 | %85 |
+| 100 insan etiketli test | %57 | **%75** (%95 aralık 63 - 85) |
+| 200 yapay zekâ etiketli test | %63 | %88 |
+
+- **Hedef insan etiketinde tutmadı.** Eşik yapay zekâ etiketlerine göre seçildi ve aynı kaynaktan gelen 200 yorumda tutuyor. Olası neden, iki etiketleyicinin her mesajda aynı düşünmemesi (100 yorumda kappa 0,61). Bu bir tahmin, ayrıca sınanmadı.
+- Hedefi %90'a yükseltmek insan testinde yalnızca %77 veriyor ve otomatik pay %44'e iniyor.
+- Gerçek kullanımdan önce eşik, insan etiketli ayrı bir doğrulama kümesinde seçilmeli.
+
+### Hatalar nerede?
+
+- İnsan testinde otomatik giden 14 yanlışın 10'u "Uygulama ve giriş" birimine gitti. Verinin yarısı bu sınıf olduğu için model kararsız kaldığında oraya kayıyor.
+- En sık karışma "Hesap ve kimlik" → "Uygulama ve giriş" (14 yorumun 9'u; BERTurk'te 7'si). "Giremiyorum, doğrulama kodu gelmiyor" türü mesajlarda sınır kılavuzda da ince.
+- 17 belirsiz yorumun yalnızca 6'sı tanınıyor.
+- Az örnekli birimler (döviz, sanal kart, nakit) çoğunlukla kaçıyor; bu testte her birinde en çok 3 yorum var.
+- Mesaj uzunluğu belirgin fark yaratmıyor (6-15 kelime %62, 16+ %60).
+
+Bu test kümesi artık incelendi: bu bulgulara göre yapılacak bir iyileştirme yeni bir test kümesiyle ölçülmeli. Sayılar: [sonuclar/esik.json](sonuclar/esik.json). Çalıştırma: `python src/esik.py`.
+
 ## Veri
 
 Kaynaklar, lisanslar ve sınırlar: [data/README.md](data/README.md).
